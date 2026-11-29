@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import type { CommercialProject } from '../data/projects';
+
+interface Props {
+  project: CommercialProject;
+}
+
+const { project } = Astro.props;
+const { title, studio, contribution, image, technicalDetails } = project;
+---
+
+<article class="project-card">
+  {image && (
+    <Image class="project-image" src={image.src} alt={image.alt} loading="lazy" />
+  )}
+  <div class="project-copy">
+    <h3>{title}</h3>
+    <p class="studio">{studio}</p>
+    <p class="contribution">{contribution}</p>
+    {technicalDetails && technicalDetails.length > 0 && (
+      <details>
+        <summary>Technical details</summary>
+        <ul>
+          {technicalDetails.map((detail) => <li>{detail}</li>)}
+        </ul>
+      </details>
+    )}
+  </div>
+</article>
+
+<style>
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+  }
+
+  .project-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem 0.5rem 0 0;
+  }
+
+  .project-copy {
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  h3 {
+    margin: 0;
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+  }
+
+  .studio {
+    margin-block: 0.35rem 0;
+    color: var(--accent);
+  }
+
+  .contribution {
+    max-width: 65ch;
+    margin-block: 0.75rem 0;
+  }
+
+  .contribution, details ul {
+    color: var(--muted);
+  }
+
+  details {
+    margin-block-start: 1rem;
+  }
+
+  summary {
+    width: fit-content;
+    color: var(--accent);
+    cursor: pointer;
+  }
+
+  details ul {
+    max-width: 65ch;
+    margin-block-end: 0;
+  }
+</style>

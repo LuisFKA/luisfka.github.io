@@ -1,16 +1,352 @@
 ---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { portfolioUrl, profile } from '../data/profile';
+import { commercialProjects } from '../data/projects';
+
+const description = 'Luis Fernando Kawabata de Almeida is a Unity software engineer focused on gameplay systems, UI, and developer tools for mobile games.';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<PortfolioLayout title={`${profile.name} | ${profile.title}`} description={description}>
+	<a class="skip-link" href="#main">Skip to content</a>
+	<header class="site-header">
+		<div class="container header-inner">
+			<a class="brand" href={portfolioUrl}>{profile.shortName}</a>
+			<nav aria-label="Main navigation">
+				<ul>
+					<li><a href="#about">About</a></li>
+					<li><a href="#projects">Projects</a></li>
+					<li><a href="#experience">Experience</a></li>
+					<li><a href="#personal-projects">Personal Projects</a></li>
+					<li><a href="#contact">Contact</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+	<main class="container" id="main" tabindex="-1">
+		<section class="hero" aria-labelledby="hero-heading">
+			<h1 id="hero-heading">{profile.name}</h1>
+			<p class="hero-title">{profile.title} — {profile.specialty}</p>
+			<p class="hero-intro">
+				I build gameplay systems, UI, and tools for mobile games. I work
+				with designers and engineers to take Unity features from technical
+				planning through implementation.
+			</p>
+			<div class="actions">
+				<a class="button button--primary" href="#projects">View professional work</a>
+			</div>
+			<div class="actions profile-links">
+				<a href={profile.githubUrl}>GitHub</a>
+				<a href={profile.linkedinUrl}>LinkedIn</a>
+			</div>
+		</section>
+
+		<section class="about" id="about" aria-labelledby="about-heading">
+			<h2 id="about-heading">About</h2>
+			<p>
+				At Fortis Games, I led the implementation of an ECS-based gameplay
+				refactor, planning changes across systems and coordinating with another
+				engineer. I also took a graph-based Unity editor from proof of concept
+				to integration so designers could author tutorials visually.
+			</p>
+		</section>
+
+		<section id="projects" aria-labelledby="commercial-projects-heading">
+			<h2 id="commercial-projects-heading">Commercial Projects</h2>
+			<div class="project-grid">
+				{commercialProjects.map((project) => <ProjectCard project={project} />)}
+			</div>
+		</section>
+
+		<section class="experience" id="experience" aria-labelledby="experience-heading">
+			<h2 id="experience-heading">Professional Experience</h2>
+
+			<h3>Fortis Games</h3>
+			<ol class="timeline" role="list">
+				<li>
+					<h4>Software Engineer II</h4>
+					<p class="role-dates"><time datetime="2025-07">Jul 2025</time>–<time datetime="2026-11">Nov 2026</time></p>
+					<ul>
+						<li>Led an ECS-based gameplay refactor, planning changes across systems and coordinating implementation with another engineer.</li>
+						<li>Built a graph-based Unity editor for visual tutorial authoring, from proof of concept through integration.</li>
+						<li>Used Unity Profiler, on-device profiling, and cross-version comparisons to isolate a rendering bottleneck that Tech Art resolved.</li>
+					</ul>
+				</li>
+				<li>
+					<h4>Unity3D Game Developer</h4>
+					<p class="role-dates"><time datetime="2022-03">Mar 2022</time>–<time datetime="2025-07">Jul 2025</time></p>
+					<ul>
+						<li>Planned and implemented Unity and C# gameplay features that integrated tuning data, persistent player data, and UI.</li>
+						<li>Maintained tutorial systems and implemented new tutorial features with Game Design and Engineering.</li>
+					</ul>
+				</li>
+			</ol>
+
+			<h3>Oktagon Games</h3>
+			<ol class="timeline" role="list">
+				<li>
+					<h4>Unity3D Developer</h4>
+					<p class="role-dates"><time datetime="2021-03">Mar 2021</time>–<time datetime="2022-02">Feb 2022</time></p>
+					<ul>
+						<li>Developed gameplay systems and UI for a mobile golf game.</li>
+						<li>Implemented gameplay mechanics and new cards for Magic: Puzzle Quest sets.</li>
+					</ul>
+				</li>
+			</ol>
+
+			<h3>EBAC</h3>
+			<h4>Unity Development Tutor</h4>
+			<p>Reviewed Unity and C# student projects and provided feedback on gameplay, UI, and software architecture.</p>
+		</section>
+
+		<section class="technical-skills" aria-labelledby="technical-skills-heading">
+			<h2 id="technical-skills-heading">Technical Expertise</h2>
+			<dl class="expertise-grid">
+				<div>
+					<dt>Gameplay and architecture</dt>
+					<dd>Unity and C# gameplay systems, ECS, data-driven tuning, and UI architecture for mobile games.</dd>
+				</div>
+				<div>
+					<dt>Developer tooling</dt>
+					<dd>Unity editor tools and graph-based tutorial authoring for designers.</dd>
+				</div>
+				<div>
+					<dt>Performance and debugging</dt>
+					<dd>Unity Profiler, on-device profiling, and cross-version regression diagnosis.</dd>
+				</div>
+				<div>
+					<dt>Gameplay backend</dt>
+					<dd>Player data persistence and client-server gameplay features with C# and Microsoft Orleans.</dd>
+				</div>
+			</dl>
+		</section>
+
+		<section id="personal-projects" aria-labelledby="personal-projects-heading">
+			<h2 id="personal-projects-heading">Personal Projects</h2>
+			<article class="planned-project">
+				<div class="project-heading">
+					<h3>Project Swarm</h3>
+					<span class="project-status">Planned</span>
+				</div>
+				<p>
+					A 2D top-down survivors-like planned for Unity. The technical goals
+					include building scalable gameplay systems with Unity DOTS, Jobs,
+					and Burst, with designer-editable tuning data and modular UI. The
+					project will also explore profiling and automated testing.
+				</p>
+			</article>
+		</section>
+
+		<section class="education" aria-labelledby="education-heading">
+			<h2 id="education-heading">Education</h2>
+			<p>Universidade Estadual de Londrina (UEL)</p>
+			<ul>
+				<li>M.Sc. in Computer Science · 2017–2019</li>
+				<li>B.Sc. in Computer Science · 2013–2016</li>
+			</ul>
+		</section>
+
+		<section class="contact" id="contact" aria-labelledby="contact-heading">
+			<h2 id="contact-heading">Contact</h2>
+			<p>Based in Londrina, Paraná, Brazil. Open to remote Unity development roles.</p>
+			<div class="actions">
+				<a href={profile.linkedinUrl}>LinkedIn</a>
+				<a href={profile.githubUrl}>GitHub</a>
+			</div>
+		</section>
+	</main>
+</PortfolioLayout>
+
+<style>
+  .skip-link {
+    position: absolute;
+    inset: 1rem auto auto 1rem;
+    z-index: 1;
+    padding: 0.5rem 0.75rem;
+    background: var(--surface);
+  }
+
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+  }
+
+  .site-header {
+    border-block-end: 1px solid var(--line);
+  }
+
+  .header-inner, nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .header-inner {
+    justify-content: space-between;
+    padding-block: 0.875rem;
+  }
+
+  nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .brand, nav a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .brand {
+    font-weight: 700;
+  }
+
+  .brand:hover, nav a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .hero {
+    padding-block: clamp(3rem, 9vw, 7rem);
+  }
+
+  h1 {
+    max-width: 19ch;
+    margin: 0;
+    font-size: clamp(2.4rem, 6.5vw, 5.25rem);
+    letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-title {
+    margin-block: 1rem 0;
+    color: var(--accent);
+    font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+    font-weight: 650;
+  }
+
+  .hero-intro {
+    max-width: 58ch;
+    margin-block: 1rem 1.75rem;
+    font-size: 1.125rem;
+    color: var(--muted);
+  }
+
+  .profile-links {
+    margin-block-start: 1rem;
+  }
+
+  main > section:not(.hero) {
+    border-block-start: 1px solid var(--line);
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+    scroll-margin-block-start: 1rem;
+  }
+
+  h2 {
+    margin-block: 0 1rem;
+    font-size: clamp(1.65rem, 4vw, 2.25rem);
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: 1rem;
+  }
+
+  .experience h3 {
+    margin-block: 1.75rem 0.75rem;
+  }
+
+  .experience h4 {
+    margin-block: 0;
+    color: var(--text);
+  }
+
+  .timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-inline-start: 1px solid var(--line);
+  }
+
+  .timeline > li {
+    position: relative;
+    padding-inline-start: 1.25rem;
+  }
+
+  .timeline > li + li {
+    margin-block-start: 1.5rem;
+  }
+
+  .timeline > li::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.35rem;
+    inset-inline-start: -0.25rem;
+    width: 0.45rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .role-dates {
+    margin-block: 0.25rem 0.5rem;
+  }
+
+  .timeline ul {
+    padding-inline-start: 1.25rem;
+  }
+
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+    margin-block-end: 0;
+  }
+
+  .expertise-grid > div, .planned-project {
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--surface);
+  }
+
+  dt {
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+  }
+
+  .project-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+
+  .project-heading h3 {
+    margin: 0;
+  }
+
+  .project-status {
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.25rem;
+    color: var(--accent);
+    font-size: 0.875rem;
+  }
+
+  .planned-project p {
+    margin-block-end: 0;
+  }
+
+  main > section:not(.hero) :is(p, li) {
+    max-width: 68ch;
+    color: var(--muted);
+  }
+</style>

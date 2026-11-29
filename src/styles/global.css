@@ -1,0 +1,83 @@
+:root {
+  color-scheme: dark;
+  --background: #101617;
+  --surface: #192223;
+  --line: #344546;
+  --text: #f2f7f6;
+  --muted: #b6c6c4;
+  --accent: #86e1d4;
+  --accent-hover: #b1f4ea;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  background: var(--background);
+  color: var(--text);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(calc(100% - var(--gutter) * 2), 72rem);
+  margin-inline: auto;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.button {
+  display: inline-block;
+  border: 1px solid var(--accent);
+  border-radius: 0.35rem;
+  padding: 0.65rem 1rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--surface);
+}
+
+.button--primary {
+  background: var(--accent);
+  color: var(--background);
+}
+
+.button--primary:hover {
+  background: var(--accent-hover);
+  color: var(--background);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+}
