@@ -10,3 +10,5 @@ export const profile = {
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 export const portfolioUrl = `${base}/`;
+export const resumeUrl = `${base}/resume/`;
+export const pdfUrl = `${base}/Luis_Fernando_Kawabata_CV_Final.pdf`;
