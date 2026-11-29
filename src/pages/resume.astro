@@ -5,23 +5,20 @@ import { pdfUrl, portfolioUrl, profile } from '../data/profile';
 
 <PortfolioLayout
   title={`Résumé | ${profile.name}`}
-  description={`View or download the résumé of ${profile.name}, Unity Software Engineer.`}
+  description={`View or download the résumé of ${profile.name}, ${profile.title}.`}
 >
-    <main class="container">
-      <a href={portfolioUrl}>Back to portfolio</a>
-      <h1>Résumé</h1>
-      <p>{profile.name}</p>
+  <main class="container">
+    <a href={portfolioUrl}>Back to portfolio</a>
+    <h1>Résumé</h1>
+    <p>{profile.name}</p>
 
-      <div class="actions">
-        <a href={pdfUrl}>Open PDF</a>
-        <a class="button button--primary" href={pdfUrl} download>Download PDF</a>
-      </div>
+    <div class="actions">
+      <a class="button" href={pdfUrl}>Open PDF</a>
+      <a class="button button--primary" href={pdfUrl} download>Download PDF</a>
+    </div>
 
-      <iframe
-        src={pdfUrl}
-        title={`Résumé of ${profile.name}`}
-      ></iframe>
-    </main>
+    <iframe src={pdfUrl} title={`Résumé of ${profile.name}`}></iframe>
+  </main>
 </PortfolioLayout>
 
 <style>
@@ -42,7 +39,7 @@ import { pdfUrl, portfolioUrl, profile } from '../data/profile';
     display: block;
     width: 100%;
     height: 75vh;
-    height: max(24rem, 75svh);
+    height: clamp(20rem, 75svh, 58rem);
     margin-block-start: 1.5rem;
     border: 1px solid var(--line);
     background-color: #fff;
